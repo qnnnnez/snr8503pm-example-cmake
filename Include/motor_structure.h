@@ -19,6 +19,7 @@ typedef struct
 {
 		__IO uint16_t 		u16VSP_filt_value;		// Speed command VSP filt value
 	  __IO uint16_t 	  SpeedPI_Prc;						//SpeedPID loop time
+	  __IO uint8_t        cwccw_wait_cnt;
 }USER_TypeDef;
 extern USER_TypeDef    	USER;
 

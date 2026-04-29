@@ -216,7 +216,7 @@ void VSP_Control_Motor(void)
 		static  s32 RefDUTY;
 		static  s32 DesirdDuty;
 	
-		if(Motor_1M1st.USER.u16VSP_filt_value < VSP_OFF_VALUE)					//电位器未按下
+		if(Motor_1M1st.USER.u16VSP_filt_value < VSP_OFF_VALUE || Motor_1M1st.USER.cwccw_wait_cnt > 0)					//电位器未按下或正反转变量改变
 		{
 				Motor_1M1st.BLDC.u8_ControlStep = 0;
 

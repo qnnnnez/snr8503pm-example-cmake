@@ -111,9 +111,27 @@ void Task_Scheduler(void)
     {   /* 10毫秒事件，任务调度 */
         User_sys.struTaskScheduler.nTimeCnt10ms = 0;
 			
-				/* 电机LED指示 */
-				Motor_LED_DISP();
+		/* 电机LED指示 */
+		Motor_LED_DISP();
+
+		u8 old_cwccw = CWCCW_bIOInput;
+		CWCCW_ReadIO();
+		u8 new_cwccw = CWCCW_bIOInput;
+		if (old_cwccw != new_cwccw) {
+			// 电机转向改变
+			// 进入停机状态，等待 1s 时间，这段时间内要屏蔽电位器的值
+			Motor_1M1st.USER.cwccw_wait_cnt = 100;    // 这个代码块10ms运行一次，所以这里计数100次，就是1s时间
 		}
+
+		if (Motor_1M1st.USER.cwccw_wait_cnt > 0) {
+			// 倒计时等待
+			--Motor_1M1st.USER.cwccw_wait_cnt;
+			if (Motor_1M1st.USER.cwccw_wait_cnt == 0) {
+				// 等待时间结束，重置正反转变量
+				variable_reset();
+			}
+		}
+	}
 		
     if( User_sys.struTaskScheduler.nTimeCnt100ms >= SLOWLOOP_100ms_CNT_LOAD )
 		{

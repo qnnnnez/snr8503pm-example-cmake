@@ -33,6 +33,7 @@ void Init_Parameter(void)
 	
 	// USER Structure
 	Motor_1M1st.USER.u16VSP_filt_value = 0;											// Speed command VSP filt value
+	Motor_1M1st.USER.cwccw_wait_cnt = 0;
 	
 	// BLDC COMP Sensorless control
 	Motor_1M1st.BLDC_CMP.u32COMP_OUT_temp = 0;						// Read COMP Value temp
